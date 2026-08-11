@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Naresh Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <nav>
+        <div id="cartSidebar" class="cart-sidebar">
+
+    <div class="cart-header">
+
+        <h2>Shopping Cart</h2>
+
+        <button onclick="closeCart()">✖</button>
+
+    </div>
+
+    <div id="cart-items">
+
+        <p class="empty-cart">Your cart is empty.</p>
+
+    </div>
+
+    <div class="cart-footer">
+
+        <h3>Total :
+            <span id="total-price">₹0</span>
+        </h3>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout
+        </button>
+
+    </div>
+
+</div>
+
+        <div class="logo">
+
+            <h2> Naresh Store</h2>
+
+        </div>
+
+        <ul>
+
+            <li><a href="#">Home</a></li>
+
+            <li><a href="#">Products</a></li>
+
+            <li><a href="#">Categories</a></li>
+
+            <li><a href="#">Offers</a></li>
+
+            <li><a href="#">Contact</a></li>
+
+        </ul>
+
+        <div class="nav-icons">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <i class="fa-solid fa-user"></i>
+
+            <div class="cart-icon" onclick="openCart()">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cart-count">0</span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+
+                Welcome to <span>Naresh Store</span>
+
+            </h1>
+
+            <p>
+
+                Discover premium electronics, fashion,
+                accessories and gadgets at the best prices.
+
+            </p>
+
+            <button>
+
+                Shop Now
+
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="banner.jpg.png" alt="Shopping Banner">
+
+        </div>
+
+    </section>
+
+
+    <section class="search-box">
+
+        <input type="text"
+            placeholder="Search for products...">
+
+        <button>
+
+            Search
+
+        </button>
+
+    </section>
+
+    <section class="categories">
+
+        <h2>
+
+            Shop by Category
+
+        </h2>
+
+        <div class="category-container">
+
+            <div class="category">
+
+                <i class="fa-solid fa-mobile-screen-button"></i>
+
+                <h3>Mobiles</h3>
+
+            </div>
+
+            <div class="category">
+
+                <i class="fa-solid fa-laptop"></i>
+
+                <h3>Laptops</h3>
+
+            </div>
+
+            <div class="category">
+
+                <i class="fa-solid fa-headphones"></i>
+
+                <h3>Headphones</h3>
+
+            </div>
+
+            <div class="category">
+
+                <i class="fa-solid fa-camera"></i>
+
+                <h3>Camera</h3>
+
+            </div>
+
+            <div class="category">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h3>Watches</h3>
+
+            </div>
+
+            <div class="category">
+
+                <i class="fa-solid fa-shirt"></i>
+
+                <h3>Fashion</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<section class="products">
+
+    <h2>Featured Products</h2>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+
+            <img src="phone.jpg" alt="Phone">
+
+            <h3>iPhone 16 Pro</h3>
+
+            <p class="price">₹89,999</p>
+
+            <div class="rating">
+                *****
+            </div>
+
+            <p class="desc">
+                Apple A18 Pro Chip | 256GB Storage
+            </p>
+
+            <button onclick="addToCart('iPhone 16 Pro',89999)">
+                Add to Cart
+            </button>
+
+        </div>
+        <div class="product-card">
+
+            <img src="laptop.jpg" alt="Laptop">
+
+            <h3>Dell Inspiron 15</h3>
+
+            <p class="price">₹62,999</p>
+
+            <div class="rating">
+               *****
+            </div>
+
+            <p class="desc">
+                Intel Core i7 | 16GB RAM | 512GB SSD
+            </p>
+
+            <button onclick="addToCart('Dell Inspiron 15',62999)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="headphone.jpg" alt="Headphone">
+
+            <h3>Boat Rockerz 550</h3>
+
+            <p class="price">₹2,999</p>
+
+            <div class="rating">
+                *****
+            </div>
+
+            <p class="desc">
+                Wireless Bluetooth Headphone
+            </p>
+
+            <button onclick="addToCart('Boat Rockerz',2999)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="watch.jpg" alt="Watch">
+
+            <h3>Noise Smart Watch</h3>
+
+            <p class="price">₹3,499</p>
+
+            <div class="rating">
+                *****
+            </div>
+
+            <p class="desc">
+                AMOLED Display | Heart Rate Monitor
+            </p>
+
+            <button onclick="addToCart('Noise Watch',3499)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="camera.jpg" alt="Camera">
+
+            <h3>Canon EOS 1500D</h3>
+
+            <p class="price">₹42,999</p>
+
+            <div class="rating">
+                *****
+            </div>
+
+            <p class="desc">
+                DSLR Camera with 18-55mm Lens
+            </p>
+
+            <button onclick="addToCart('Canon Camera',42999)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="shoes.jpg" alt="Shoes">
+
+            <h3>Nike Running Shoes</h3>
+
+            <p class="price">₹4,999</p>
+
+            <div class="rating">
+                *****
+            </div>
+
+            <p class="desc">
+                Lightweight Sports Shoes
+            </p>
+
+            <button onclick="addToCart('Nike Shoes',4999)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="speaker.jpg" alt="Speaker">
+
+            <h3>JBL Bluetooth Speaker</h3>
+
+            <p class="price">₹5,499</p>
+
+            <div class="rating">
+                *****
+            </div>
+
+            <p class="desc">
+                Portable Wireless Speaker
+            </p>
+
+            <button onclick="addToCart('JBL Speaker',5499)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="keyboard.jpg" alt="Keyboard">
+
+            <h3>Mechanical Keyboard</h3>
+
+            <p class="price">₹2,799</p>
+
+            <div class="rating">
+                *****
+            </div>
+
+            <p class="desc">
+                RGB Backlit Gaming Keyboard
+            </p>
+
+            <button onclick="addToCart('Keyboard',2799)">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cart-section">
+
+    <div class="cart-box">
+
+        <h2>
+            <i class="fa-solid fa-cart-shopping"></i>
+            Shopping Cart
+        </h2>
+
+        <div id="cart-items">
+
+            <p class="empty-cart">
+                Your cart is empty.
+            </p>
+
+        </div>
+
+        <hr>
+
+        <div class="total-section">
+
+            <h3>Total :</h3>
+
+            <h3 id="total-price">₹0</h3>
+
+        </div>
+
+        <div class="cart-buttons">
+
+            <button class="clear-btn" onclick="clearCart()">
+                Clear Cart
+            </button>
+
+            <button class="checkout-btn" onclick="checkout()">
+                Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-container">
+
+        <div>
+
+            <h3>Naresh Store</h3>
+
+            <p>
+                Premium online shopping website built using
+                HTML, CSS & JavaScript.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a href="#">Home</a></li>
+
+                <li><a href="#">Products</a></li>
+
+                <li><a href="#">Categories</a></li>
+
+                <li><a href="#">Contact</a></li>
+
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <p>Email : naresh@gmail.com</p>
+
+            <p>Phone : +91 9876543210</p>
+
+            <p>Puducherry, India</p>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <p>
+            © 2026 Naresh Store | All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
